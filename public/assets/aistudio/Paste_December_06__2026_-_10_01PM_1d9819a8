@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مادة الدراسات الإسلامية - الصف السادس الابتدائي | مدارس شباب الفهد العالمية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0A3C7D;
+            --accent-gold: #DAA520;
+            --light-bg: #F4F7FA;
+            --white: #FFFFFF;
+            --text-color: #2D3748;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --card-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        /* Header Navigation */
+        header {
+            background: linear-gradient(135deg, #0A3C7D 0%, #155799 100%);
+            color: var(--white);
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-brand img {
+            height: 75px;
+            background: var(--white);
+            padding: 5px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .school-info h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+        }
+
+        .school-info h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        .teacher-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .teacher-badge span {
+            display: block;
+            font-size: 0.85rem;
+            color: #E2E8F0;
+        }
+
+        .teacher-badge strong {
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Section Headings */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 25px 0;
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--accent-gold);
+            display: block;
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Quran Section Cards */
+        .quran-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .quran-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border-top: 5px solid var(--accent-gold);
+        }
+
+        .quran-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quran-list {
+            list-style: none;
+        }
+
+        .quran-list li {
+            padding: 10px 0;
+            border-bottom: 1px border-dash #E2E8F0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .quran-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Units & Lessons Accordion */
+        .unit-card {
+            background: var(--white);
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .unit-header {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 20px 30px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .unit-body {
+            padding: 25px;
+        }
+
+        .lesson-block {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-title {
+            color: var(--primary-blue);
+            font-size: 1.15rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--accent-gold);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        /* Quiz Box Styling */
+        .quiz-container {
+            margin-top: 15px;
+            background: var(--white);
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary-blue);
+        }
+
+        .quiz-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #4A5568;
+        }
+
+        .question-item {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #EDF2F7;
+        }
+
+        .options-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .option-label {
+            background: #EDF2F7;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            background: #E2E8F0;
+        }
+
+        .option-label input {
+            margin-left: 8px;
+        }
+
+        /* Unit Final Exam Styling */
+        .unit-exam-container {
+            background: #FFFDF0;
+            border: 2px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .exam-header {
+            text-align: center;
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .essay-input {
+            width: 100%;
+            height: 60px;
+            padding: 10px;
+            border: 1px solid #CBD5E0;
+            border-radius: 6px;
+            margin-top: 8px;
+            font-size: 0.95rem;
+            resize: vertical;
+        }
+
+        /* Submit Buttons & Score */
+        .btn-submit {
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #083066;
+        }
+
+        .result-box {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            display: none;
+            font-weight: 700;
+        }
+
+        .result-box.success {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-brand">
+            <img src="1000230818.webp" alt="شعار مدارس شباب الفهد العالمية">
+            <div class="school-info">
+                <h1>مدارس شباب الفهد العالمية</h1>
+                <h2>Shabab Alfahd International School</h2>
+                <p>مادة الدراسات الإسلامية - الصف السادس الابتدائي (2026 - 2027)</p>
+            </div>
+        </div>
+        <div class="teacher-badge">
+            <span>إعداد وتصميم المعلمة</span>
+            <strong>الأستاذة: أسماء عبدالعزيز</strong>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Quran Section (Recitation & Memorization) -->
+        <h2 class="section-title">📖 مقرر القرآن الكريم (تلاوة وحفظ)</h2>
+        <div class="quran-grid">
+            <div class="quran-card">
+                <h3>📜 سور التلاوة (تلاوة مجودة)</h3>
+                <ul class="quran-list">
+                    <li><span>سورة ص</span> <span>(كاملة)</span></li>
+                    <li><span>سورة الصافات</span> <span>(كاملة)</span></li>
+                    <li><span>سورة يس</span> <span>(كاملة)</span></li>
+                    <li><span>سورة فاطر</span> <span>(الآيات 1 - 30)</span></li>
+                </ul>
+            </div>
+            <div class="quran-card">
+                <h3>🧠 سور الحفظ</h3>
+                <ul class="quran-list">
+                    <li><span>سورة القلم</span> <span>(كاملة - الآيات 1 إلى 52)</span></li>
+                    <li><span>سورة الملك</span> <span>(مراجعة وتثبيت)</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Academic Units Section -->
+        <h2 class="section-title">📚 وحدات ودروس الفصل الدراسي الأول</h2>
+
+        <!-- UNIT 1 -->
+        <div class="unit-card">
+            <div class="unit-header">
+                <span>الوحدة الأولى: العقيدة والتوحيد (الإيمان وأركانه)</span>
+                <span>الفصل الأول</span>
+            </div>
+            <div class="unit-body">
+
+                <!-- Lesson 1 -->
+                <div class="lesson-block">
+                    <h3 class="lesson-title">الدرس الأول: الإيمان (تعريفه، أركانه، وشعبه)</h3>
+
+                    <!-- Quiz 1: MCQ (6 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الأول: اختر الإجابة الصحيحة (6 فقرات)</div>
+                        <form id="u1l1-mcq">
+                            <div class="question-item">
+                                <p>1. الإيمان في اللغة يعني:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q1" value="a"> التصديق والإقرار</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="b"> الخوف والرجاء</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="c"> العمل فقط</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. أركان الإيمان عددها:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q2" value="a"> 5 أركان</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="b"> 6 أركان</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="c"> 7 أركان</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. الإيمان يزيد بـ ..... وينقص بـ .....:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q3" value="a"> الطاعة / المعصية</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="b"> العلم / الجهل</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="c"> المال / الفقر</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. أعلى شعب الإيمان هي قول:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q4" value="a"> سبحان الله</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="b"> لا إله إلا الله</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="c"> الحمد لله</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. أدنى شعب الإيمان هي:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q5" value="a"> إماطة الأذى عن الطريق</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="b"> الحياء</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="c"> الصدقة</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. الحياء شعبة من شعب:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q6" value="a"> الإحسان</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="b"> الإيمان</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="c"> الإسلام</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u1l1-mcq', ['a','b','a','b','a','b'], 'u1l1-mcq-res')">تحقق من الإجابات</button>
+                            <div id="u1l1-mcq-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- Quiz 2: True/False (6 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثاني: ضع علامة (✓) أو (✗) (6 فقرات)</div>
+                        <form id="u1l1-tf">
+                            <div class="question-item">
+                                <p>1. الإيمان يكون بالقلب واللسان والجوارح. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf1" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf1" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. لا يتأثر الإيمان بفعل المعاصي والذنوب. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf2" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf2" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. الإيمان بالملائكة هو الركن الثاني من أركان الإيمان. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf3" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf3" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. الأعمال الصالحة ليست من مسماة الإيمان. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf4" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf4" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. الحياء من الأعمال القلبية الدالة على الإيمان. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf5" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf5" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. شعب الإيمان بضع وسبعون شعبة. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf6" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf6" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u1l1-tf', ['true','false','true','false','true','true'], 'u1l1-tf-res')">تحقق من الإجابات</button>
+                            <div id="u1l1-tf-res" class="result-box"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lesson 2 -->
+                <div class="lesson-block">
+                    <h3 class="lesson-title">الدرس الثاني: نواقض الإيمان ومنقصاته</h3>
+                    
+                    <!-- MCQ 6 Questions -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الأول: اختر الإجابة الصحيحة (6 فقرات)</div>
+                        <form id="u1l2-mcq">
+                            <div class="question-item">
+                                <p>1. ما يخرج من ملة الإسلام بالكلية يسمى:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q1" value="a"> نواقض الإيمان</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="b"> منقصات الإيمان</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="c"> مكروهات الإيمان</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. من أمثلة الشرك الأكبر الذي ينقض الإيمان:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q2" value="a"> دعاء غير الله</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="b"> يسير الرياء</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="c"> الحلف بغير الله بدون تعظيم</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. منقصات الإيمان هي الأمور التي:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q3" value="a"> تخرج من الملة</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="b"> تضعف الإيمان ولا تخرج من الملة</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="c"> لا تبطل الصلاة</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. الشرك الأصغر يعتبر من:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q4" value="a"> نواقض الإيمان</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="b"> منقصات الإيمان الواجب</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="c"> مباحات الشريعة</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. الاستهانة والمصاحبة لأهل البدع بدون إنكار تعد من:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q5" value="a"> منقصات الإيمان</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="b"> أركان الإسلام</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="c"> واجبات الصلاة</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. السحر يعد من:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q6" value="a"> نواقض الإيمان والشرك الأكبر</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="b"> منقصات الإيمان فقط</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="c"> الأمور المباحة</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u1l2-mcq', ['a','a','b','b','a','a'], 'u1l2-mcq-res')">تحقق من الإجابات</button>
+                            <div id="u1l2-mcq-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- True/False 6 Questions -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثاني: ضع علامة (✓) أو (✗) (6 فقرات)</div>
+                        <form id="u1l2-tf">
+                            <div class="question-item">
+                                <p>1. الكفر الأكبر يخرج صاحبه من الإسلام بالكلية. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf1" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf1" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. البدع غير المكفرة تسمى من نواقض الإيمان. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf2" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf2" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. المعاصي والذنوب تنقص كمال الإيمان الواجب. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf3" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf3" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. النفاق الاعتقادي ينقض الإيمان بالكلية. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf4" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf4" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. الحلف بغير الله كقول (والنبي) يخرج من الملة مباشرة دون تفصيل. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf5" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf5" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. الواجب على المسلم الحذر من نواقض الإيمان ومنقصاته. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf6" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf6" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u1l2-tf', ['true','false','true','true','false','true'], 'u1l2-tf-res')">تحقق من الإجابات</button>
+                            <div id="u1l2-tf-res" class="result-box"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Comprehensive Exam Unit 1 -->
+                <div class="unit-exam-container">
+                    <div class="exam-header">📝 اختبار الوحدة الأولى الشامل (العقيدة والتوحيد)</div>
+                    
+                    <!-- Exam Part 1: MCQ (5 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الأول: اختيار من متعدد (5 أسئلة)</div>
+                        <form id="u1-ex-mcq">
+                            <div class="question-item">
+                                <p>1. الإيمان يتركب من:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q1" value="a"> قول باللسان واعتقاد بالقلب وعمل بالجوارح</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="b"> قول باللسان فقط</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="c"> نيّة بالقلب دون عمل</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. حكم الإيمان بالقدر خيره وشره:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q2" value="a"> واجب وهو ركن من أركان الإيمان</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="b"> مستحب</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="c"> سنة مؤكدة</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. الفرق بين الناقض والمنقص في الإيمان أن الناقض:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q3" value="a"> يخرج صاحبه من الإسلام</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="b"> ينقص ثواب الطاعة فقط</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="c"> لا يبطل الإيمان</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. الشرك الأصغر ينقص الإيمان ولكنه:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q4" value="a"> لا يخرج من الملة</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="b"> يخلد صاحبه في النار</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="c"> يبيح الدم والمال</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. الذنوب والمعاصي تعد من:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q5" value="a"> منقصات الإيمان</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="b"> نواقض الإسلام</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="c"> مبطلات الطهارة</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u1-ex-mcq', ['a','a','a','a','a'], 'u1-ex-mcq-res')">تحقق من الإجابات</button>
+                            <div id="u1-ex-mcq-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- Exam Part 2: True/False (5 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثاني: صح أم خطأ (5 أسئلة)</div>
+                        <form id="u1-ex-tf">
+                            <div class="question-item">
+                                <p>1. السحر يعتبر من نواقض الإيمان المسقطة للملة. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf1" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf1" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. لا تزيد طاعة الله في مستوى إيمان العبد. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf2" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf2" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. الرياء اليسير يعتبر من الشرك الأصغر ومنقصات الإيمان. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf3" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf3" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. الإيمان بالكتب والرسل غير شرط لصحة الإيمان. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf4" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf4" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. إماطة الأذى عن الطريق من شعب الإيمان العملية. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf5" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf5" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u1-ex-tf', ['true','false','true','false','true'], 'u1-ex-tf-res')">تحقق من الإجابات</button>
+                            <div id="u1-ex-tf-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- Exam Part 3: Essay Questions (5 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثالث: أجب عن الأسئلة الآتية (5 أسئلة)</div>
+                        <div class="question-item">
+                            <p>1. عرّف الإيمان شرعاً واذكر دليلاً على زيادته ونقصانه؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>2. اذكر أركان الإيمان الستة بالترتيب؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>3. ما الفرق الجوهري بين نواقض الإيمان ومنقصاته؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>4. اذكر مثالين على نواقض الإيمان ومثالين على منقصاته؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>5. بيّن كيف يحافظ المسلم على إيمانه ويحميه من الزوال؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <button type="button" class="btn-submit" onclick="alert('تم حفظ إجاباتك المقالية بنجاح للمراجعة من قبل الأستاذة أسماء عبدالعزيز!')">حفظ الإجابات المقالية</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UNIT 2 -->
+        <div class="unit-card">
+            <div class="unit-header">
+                <span>الوحدة الثانية: الحديث والسيرة النبوية (حقوق النبي ﷺ وآله وحقوق الصحابة)</span>
+                <span>الفصل الأول</span>
+            </div>
+            <div class="unit-body">
+
+                <!-- Lesson 1 -->
+                <div class="lesson-block">
+                    <h3 class="lesson-title">الدرس الأول: حقوق النبي ﷺ والصلاة عليه</h3>
+
+                    <!-- MCQ 6 Questions -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الأول: اختر الإجابة الصحيحة (6 فقرات)</div>
+                        <form id="u2l1-mcq">
+                            <div class="question-item">
+                                <p>1. أعظم حقوق النبي ﷺ على أمته هو:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q1" value="a"> الإيمان به وتصديقه وطاعته</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="b"> زيارة مدينته</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="c"> مدحه بالشعر</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. حكم الصلاة على النبي ﷺ عند ذكر اسمه:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q2" value="a"> سنة مؤكدة / واجبة عند جمع من العلماء</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="b"> مباحة</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="c"> غير مشروعة</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. من صلى على النبي ﷺ صلاة واحدة صلى الله عليه بها:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q3" value="a"> عشراً</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="b"> خَمساً</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="c"> سبعين</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. من صور محبة النبي ﷺ:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q4" value="a"> تقديم قوله على قول كل أحد واتباع سنته</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="b"> الغلو فيه والإطراء الزائد</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="c"> ترك سنته</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. البخيل الحقيقي كما وصفه النبي ﷺ هو من:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q5" value="a"> ذُكر عنده النبي ولم يصلِّ عليه</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="b"> لم يتصدق بالمال</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="c"> لم يبنِ مسجداً</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. أفضل الأيام للصلاة على النبي ﷺ هو يوم:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q6" value="a"> الجمعة</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="b"> الاثنين</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="c"> عرفة</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u2l1-mcq', ['a','a','a','a','a','a'], 'u2l1-mcq-res')">تحقق من الإجابات</button>
+                            <div id="u2l1-mcq-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- True/False 6 Questions -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثاني: ضع علامة (✓) أو (✗) (6 فقرات)</div>
+                        <form id="u2l1-tf">
+                            <div class="question-item">
+                                <p>1. تجب محبة النبي ﷺ أكثر من النفس والوالد والولد. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf1" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf1" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. طاعة النبي ﷺ هي طاعة لله عز وجل. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf2" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf2" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. يجوز الغلو في النبي ﷺ وإعطاؤه شيء من صفات الربوبية. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf3" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf3" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. الصلاة على النبي ترفع الدرجات وتحط الخطيئات. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf4" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf4" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. النصح للنبي يكون بالذب عن سنته والدفاع عنها. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf5" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf5" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. ترك الاقتداء بالنبي لا يؤثر على كمال محبته. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf6" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf6" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u2l1-tf', ['true','true','false','true','true','false'], 'u2l1-tf-res')">تحقق من الإجابات</button>
+                            <div id="u2l1-tf-res" class="result-box"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lesson 2 -->
+                <div class="lesson-block">
+                    <h3 class="lesson-title">الدرس الثاني: حقوق آل بيت النبي ﷺ والصحابة رضوان الله عليهم</h3>
+
+                    <!-- MCQ 6 Questions -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الأول: اختر الإجابة الصحيحة (6 فقرات)</div>
+                        <form id="u2l2-mcq">
+                            <div class="question-item">
+                                <p>1. المراد بآل بيت النبي ﷺ هم:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q1" value="a"> أزواجه وذريته وبنو هاشم وبنو المطلب من المؤمنين</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="b"> أهل المدينة فقط</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="c"> جميع الصحابة</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. الواجب تجاه الصحابة رضوان الله عليهم هو:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q2" value="a"> محبتهم والترضّي عنهم والدفاع عنهم</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="b"> التفضيل بينهم بالمفاهيم الحديثة</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="c"> عدم الحديث عنهم</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. أفضل الصحابة رضي الله عنهم على الإطلاق هو:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q3" value="a"> أبو بكر الصديق</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="b"> عمر بن الخطاب</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="c"> عثمان بن عفان</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. أمهات المؤمنين هن:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q4" value="a"> زوجات النبي ﷺ</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="b"> بنات النبي ﷺ</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="c"> أخوات النبي ﷺ</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. حكم سب أحد من صحابة رسول الله ﷺ:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q5" value="a"> محرم ومن كبائر الذنوب</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="b"> مكروه</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="c"> جائز عند الخلاف</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. الصحابي هو من لقي النبي ﷺ مؤمناً به وما ت على:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q6" value="a"> الإسلام</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="b"> الهجرة</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="c"> الجهاد</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u2l2-mcq', ['a','a','a','a','a','a'], 'u2l2-mcq-res')">تحقق من الإجابات</button>
+                            <div id="u2l2-mcq-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- True/False 6 Questions -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثاني: ضع علامة (✓) أو (✗) (6 فقرات)</div>
+                        <form id="u2l2-tf">
+                            <div class="question-item">
+                                <p>1. محبة آل بيت النبي تجتمع مع محبة صحابته دون تفريق. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf1" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf1" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. خديجة بنت خويلد وعائشة بنت أبي بكر من أمهات المؤمنين. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf2" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf2" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. العشرة المبشرون بالجنة هم أفضل الصحابة. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf3" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf3" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. يجوز الخوض فيما وقع بين الصحابة من خلاف واجتهادات. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf4" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf4" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. أوصى النبي ﷺ بأهل بيته خيراً. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf5" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf5" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. الخلفاء الراشدون هم: أبو بكر وعمر وعثمان وعلي رضي الله عنهم. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf6" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf6" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u2l2-tf', ['true','true','true','false','true','true'], 'u2l2-tf-res')">تحقق من الإجابات</button>
+                            <div id="u2l2-tf-res" class="result-box"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Comprehensive Exam Unit 2 -->
+                <div class="unit-exam-container">
+                    <div class="exam-header">📝 اختبار الوحدة الثانية الشامل (الحديث والسيرة النبوية)</div>
+                    
+                    <!-- Exam Part 1: MCQ (5 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الأول: اختيار من متعدد (5 أسئلة)</div>
+                        <form id="u2-ex-mcq">
+                            <div class="question-item">
+                                <p>1. النصح لرسول الله ﷺ يكون بـ:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q1" value="a"> الإيمان به ونشر سنته والاقتداء به</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="b"> الاقتصار على قراءة سيرته فقط</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="c"> ترك أوامره</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. ترتيب الخلفاء الراشدين في الفضل هو:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q2" value="a"> أبو بكر، عمر، عثمان، علي</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="b"> علي، عثمان، عمر، أبو بكر</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="c"> عمر، أبو بكر، علي، عثمان</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. الصيغة الابراهيمية في الصلاة على النبي تكون في:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q3" value="a"> التشهد الأخير في الصلاة</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="b"> السجود</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="c"> تكبيرة الإحرام</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. قال النبي ﷺ: "لا تسبوا ..... فلو أن أحدكم أنفق مثل أُحد ذهباً ما بلغ مُدّ أحدهم ولا نصيفه":</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q4" value="a"> أصحابي</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="b"> جيراني</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="c"> أقراني</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. موادة آلال البيت تعني:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q5" value="a"> محبتهم وإكرامهم لرابطتهم بالنبي ﷺ</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="b"> عبادتهم مع الله</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="c"> تقديمهم على الأنبياء</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u2-ex-mcq', ['a','a','a','a','a'], 'u2-ex-mcq-res')">تحقق من الإجابات</button>
+                            <div id="u2-ex-mcq-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- Exam Part 2: True/False (5 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثاني: صح أم خطأ (5 أسئلة)</div>
+                        <form id="u2-ex-tf">
+                            <div class="question-item">
+                                <p>1. الصحابة هم الذين نقلوا لنا الدين والقرآن والسنة. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf1" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf1" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. من حق النبي علينا تقديم محبته على جميع المخلوقين. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf2" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf2" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. يجوز إطلاق وصف "أم المؤمنين" على غير أزواج النبي. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf3" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf3" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. الصلاة على النبي تسقط الأوهام وتفرج الهموم. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf4" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf4" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. أهل السنة والجماعة يحبون آل البيت ويكرهون الصحابة. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf5" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf5" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u2-ex-tf', ['true','true','false','true','false'], 'u2-ex-tf-res')">تحقق من الإجابات</button>
+                            <div id="u2-ex-tf-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- Exam Part 3: Essay Questions (5 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثالث: أجب عن الأسئلة الآتية (5 أسئلة)</div>
+                        <div class="question-item">
+                            <p>1. اذكر أربعة من حقوق حقوق النبي ﷺ على أمته؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>2. ما فضل الصلاة على النبي ﷺ كما ورد في الأحاديث الشريفة؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>3. من هم آل بيت النبي ﷺ وما حقوقهم علينا؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>4. بيّن الموقف الواجب للمسلم تجاه ما حدث بين الصحابة من خلاف؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>5. اكتب حديثاً نبوياً نهى فيه النبي ﷺ عن سب أصحابه؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <button type="button" class="btn-submit" onclick="alert('تم حفظ إجاباتك المقالية بنجاح للمراجعة من قبل الأستاذة أسماء عبدالعزيز!')">حفظ الإجابات المقالية</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- UNIT 3 -->
+        <div class="unit-card">
+            <div class="unit-header">
+                <span>الوحدة الثالثة: الفقه والسلوك (صلاة الكسوف والرخاء والشدة)</span>
+                <span>الفصل الأول</span>
+            </div>
+            <div class="unit-body">
+
+                <!-- Lesson 1 -->
+                <div class="lesson-block">
+                    <h3 class="lesson-title">الدرس الأول: صلاة الكسوف والخسوف</h3>
+
+                    <!-- MCQ 6 Questions -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الأول: اختر الإجابة الصحيحة (6 فقرات)</div>
+                        <form id="u3l1-mcq">
+                            <div class="question-item">
+                                <p>1. حكم صلاة الكسوف والخسوف:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q1" value="a"> سنة مؤكدة</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="b"> فرض عين</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="c"> مباحة</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. صفة صلاة الكسوف هي ركعتان في كل ركعة:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q2" value="a"> ركوعان وسجدتان</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="b"> ركوع واحد وسجدتان</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="c"> ثلاثة ركوعات</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. ينادى لصلاة الكسوف بـ:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q3" value="a"> الصلاة جامعة</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="b"> الأذان المعتاد</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="c"> الإقامة فقط</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. الشمس والقمر آيتان من آيات الله لا يخسفان:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q4" value="a"> لموت أحد ولا لحياته</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="b"> في الليل</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="c"> في الصيف</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. يستحب عند حدوث الكسوف:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q5" value="a"> الصلاة والدعاء والاستغفار والصدقة</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="b"> النوم</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="c"> اللعب والخروج للترفيه</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. حكمة حدوث الكسوف والخسوف هي:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q6" value="a"> تخويف العباد ليرجعوا إلى الله</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="b"> تغير الطقس فقط</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="c"> انتهاء الشهر</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u3l1-mcq', ['a','a','a','a','a','a'], 'u3l1-mcq-res')">تحقق من الإجابات</button>
+                            <div id="u3l1-mcq-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- True/False 6 Questions -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثاني: ضع علامة (✓) أو (✗) (6 فقرات)</div>
+                        <form id="u3l1-tf">
+                            <div class="question-item">
+                                <p>1. صلاة الكسوف ليس لها أذان ولا إقامة. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf1" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf1" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. يسن إطالة القيام والركوع والسجود في صلاة الكسوف. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf2" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf2" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. تصلى صلاة الكسوف فرادى فقط ولا تشرع جماعة. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf3" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf3" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. يلقي الإمام خطبة بعد صلاة الكسوف يعظ فيها الناس. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf4" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf4" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. ينتهي وقت صلاة الكسوف بانجلاء الكسوف. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf5" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf5" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. الكسوف هو احتجاب ضوء القمر والخسوف للشمس. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf6" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf6" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u3l1-tf', ['true','true','false','true','true','false'], 'u3l1-tf-res')">تحقق من الإجابات</button>
+                            <div id="u3l1-tf-res" class="result-box"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Lesson 2 -->
+                <div class="lesson-block">
+                    <h3 class="lesson-title">الدرس الثاني: التعرف على الله في الرخاء والشدة</h3>
+
+                    <!-- MCQ 6 Questions -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الأول: اختر الإجابة الصحيحة (6 فقرات)</div>
+                        <form id="u3l2-mcq">
+                            <div class="question-item">
+                                <p>1. معنى "تعرّف إلى الله في الرخاء":</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q1" value="a"> التقرب إليه بالطاعات وقت الصحة والنعمة</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="b"> الدعاء وقت المرض فقط</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="c"> ترك العبادة وقت النعمة</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. من ثمار التعرف على الله في الرخاء أن الله:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q2" value="a"> يعرفك ويحفظك وينصرك في الشدة</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="b"> يغنيك بالمال دائماً</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="c"> يرفع عنك التكاليف الشرعية</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. واجه النبي يونس عليه السلام الشدة بالاستغفار والتسبيح وهو في:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q3" value="a"> بطن الحوت</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="b"> السجن</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="c"> الصحراء</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. الواجب على المسلم عند حلول النعم والرخاء هو:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q4" value="a"> الشكر والاستقامة</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="b"> الفخر والتكبر</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="c"> الإسراف</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. الواجب على المسلم عند وقوع المصائب والشدائد هو:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q5" value="a"> الصبر والاحتساب واللجوء لله</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="b"> الجزع والتشكي</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="c"> ترك الصلاة</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. قال النبي ﷺ: "احفظ الله ...":</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q6" value="a"> يحفظك</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="b"> ينصرك</label>
+                                    <label class="option-label"><input type="radio" name="q6" value="c"> يرزقك</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u3l2-mcq', ['a','a','a','a','a','a'], 'u3l2-mcq-res')">تحقق من الإجابات</button>
+                            <div id="u3l2-mcq-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- True/False 6 Questions -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثاني: ضع علامة (✓) أو (✗) (6 فقرات)</div>
+                        <form id="u3l2-tf">
+                            <div class="question-item">
+                                <p>1. من عرف الله في الرخاء وقاه الله عند الشدة وأجاب دعاءه. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf1" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf1" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. الشدة هي الأوقات التي يكون فيها العبد في صحة وغنى وسعة. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf2" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf2" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. كان النبي ﷺ يكثر من الاستغفار في كل أحواله. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf3" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf3" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. دعوة نبي الله يونس "لا إله إلا أنت سبحانك إني كنت من الظالمين". ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf4" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf4" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. شكر النعم باللسان فقط دون القلب والجوارح يكفي. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf5" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf5" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>6. حفظ أوامر الله واجتناب نواهيه هو سبب لحفظ الله للعبد. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf6" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf6" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u3l2-tf', ['true','false','true','true','false','true'], 'u3l2-tf-res')">تحقق من الإجابات</button>
+                            <div id="u3l2-tf-res" class="result-box"></div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Comprehensive Exam Unit 3 -->
+                <div class="unit-exam-container">
+                    <div class="exam-header">📝 اختبار الوحدة الثالثة الشامل (الفقه والسلوك)</div>
+                    
+                    <!-- Exam Part 1: MCQ (5 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الأول: اختيار من متعدد (5 أسئلة)</div>
+                        <form id="u3-ex-mcq">
+                            <div class="question-item">
+                                <p>1. عدد الركوعات في صلاة الكسوف الكاملة (الركعتين):</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q1" value="a"> 4 ركوعات</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="b"> 2 ركوعين</label>
+                                    <label class="option-label"><input type="radio" name="q1" value="c"> 3 ركوعات</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. النداء لصلاة الكسوف يكون بـ:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q2" value="a"> الصلاة جامعة</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="b"> الأذان</label>
+                                    <label class="option-label"><input type="radio" name="q2" value="c"> التكبير</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. يستحب في صلاة الكسوف:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q3" value="a"> التطويل في القراءة والركوع والسجود</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="b"> الإسراع جداً</label>
+                                    <label class="option-label"><input type="radio" name="q3" value="c"> تخفيفها كصلاة الفجر</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. حفظ حدود الله وأوامره يؤدي إلى:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q4" value="a"> حفظ الله للعبد في دينه ودنياه</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="b"> زيادة المشاق</label>
+                                    <label class="option-label"><input type="radio" name="q4" value="c"> انقطاع الرزق</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. يشرع عند حدوث الكسوف والخسوف الإكثار من:</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="q5" value="a"> الدعاء والصدقة والاستغفار</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="b"> البيع والشراء</label>
+                                    <label class="option-label"><input type="radio" name="q5" value="c"> السفر</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u3-ex-mcq', ['a','a','a','a','a'], 'u3-ex-mcq-res')">تحقق من الإجابات</button>
+                            <div id="u3-ex-mcq-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- Exam Part 2: True/False (5 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثاني: صح أم خطأ (5 أسئلة)</div>
+                        <form id="u3-ex-tf">
+                            <div class="question-item">
+                                <p>1. صلاة الكسوف ركعتان بآذان وإقامة. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf1" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf1" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>2. الكسوف والخسوف آيتان لتخويف العباد وليسا لموت شخص أو حياته. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf2" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf2" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>3. الشكر يكون بالقلب واللسان والجوارح. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf3" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf3" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>4. من أسباب فرج الكربات التعرف على الله وقت الرخاء. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf4" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf4" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <div class="question-item">
+                                <p>5. تصلى صلاة الكسوف سرية فقط في الليل والنهار. ( )</p>
+                                <div class="options-group">
+                                    <label class="option-label"><input type="radio" name="tf5" value="true"> صح (✓)</label>
+                                    <label class="option-label"><input type="radio" name="tf5" value="false"> خطأ (✗)</label>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-submit" onclick="checkMCQ('u3-ex-tf', ['false','true','true','true','false'], 'u3-ex-tf-res')">تحقق من الإجابات</button>
+                            <div id="u3-ex-tf-res" class="result-box"></div>
+                        </form>
+                    </div>
+
+                    <!-- Exam Part 3: Essay Questions (5 Questions) -->
+                    <div class="quiz-container">
+                        <div class="quiz-title">التدريب الثالث: أجب عن الأسئلة الآتية (5 أسئلة)</div>
+                        <div class="question-item">
+                            <p>1. اشرح بالتفصيل صفة صلاة الكسوف كما وردت في السنة النبوية؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>2. ما الحكمة الإلهية من حدوث ظاهرتي الكسوف والخسوف؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>3. ماذا يعني حديث: "تعرّف إلى الله في الرخاء يعرفك في الشدة"؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>4. قارن بين موقف المؤمن في الرخاء وموقفه في الشدة؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <div class="question-item">
+                            <p>5. اذكر أربعة أعمال يستحب للمسلم القيام بها أثناء كسوف الشمس؟</p>
+                            <textarea class="essay-input" placeholder="اكتب إجابتك هنا..."></textarea>
+                        </div>
+                        <button type="button" class="btn-submit" onclick="alert('تم حفظ إجاباتك المقالية بنجاح للمراجعة من قبل الأستاذة أسماء عبدالعزيز!')">حفظ الإجابات المقالية</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 - 2027 | مدارس شباب الفهد العالمية Shabab Alfahd International School</p>
+        <p>إعداد المعلمة: الأستاذة أسماء عبدالعزيز | مادة الدراسات الإسلامية - الصف السادس الابتدائي</p>
+    </footer>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        function checkMCQ(formId, correctAnswers, resultId) {
+            const form = document.getElementById(formId);
+            const resultBox = document.getElementById(resultId);
+            let score = 0;
+            let total = correctAnswers.length;
+
+            for (let i = 0; i < total; i++) {
+                const qName = (formId.includes('tf') ? 'tf' : 'q') + (i + 1);
+                const selected = form.querySelector(`input[name="${qName}"]:checked`);
+                
+                if (selected && selected.value === correctAnswers[i]) {
+                    score++;
+                }
+            }
+
+            resultBox.style.display = 'block';
+            if (score === total) {
+                resultBox.className = 'result-box success';
+                resultBox.innerHTML = `🌟 ممتاز! إجابة كاملة الصحيحة: ${score} من ${total}`;
+            } else {
+                resultBox.className = 'result-box';
+                resultBox.style.background = '#FFF3CD';
+                resultBox.style.color = '#856404';
+                resultBox.innerHTML = `⚖️ درجتك هي: ${score} من ${total}. حاول مرة أخرى لتحصل على العلامة الكاملة!`;
+            }
+        }
+    </script>
+</body>
+</html>
