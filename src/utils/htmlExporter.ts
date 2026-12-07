@@ -1,4 +1,12 @@
-import {QURAN_MEMORIZATION, QURAN_RECITATION, QuizBlock, SCHOOL_INFO, UNITS} from '../data/curriculum';
+import {
+  BRANCHES,
+  QURAN_MEMORIZATION,
+  QURAN_RECITATION,
+  QuizBlock,
+  SCHOOL_INFO,
+  TAJWEED_QUIZ,
+  TAJWEED_TOPICS,
+} from '../data/curriculum';
 
 function escapeHtml(text: string): string {
   return text
@@ -67,12 +75,7 @@ export async function generateStandaloneHtml(): Promise<string> {
   const logoDataUri = await getEmbeddedLogoDataUri();
   const logoMarkup = logoDataUri
     ? `<img src="${logoDataUri}" alt="${escapeHtml(SCHOOL_INFO.arabicName)}" class="school-logo" />`
-    : `<div class="school-logo-fallback" aria-label="${escapeHtml(SCHOOL_INFO.arabicName)}">
-        <svg viewBox="0 0 64 64" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M32 6L54 14V31C54 44.5 44.4 55.2 32 59C19.6 55.2 10 44.5 10 31V14L32 6Z" fill="#0A3C7D" stroke="#DAA520" stroke-width="2.5"/>
-          <path d="M21 24C25 22 29 22.8 32 25.2C35 22.8 39 22 43 24V40C39 38.2 35 39 32 41.2C29 39 25 38.2 21 40V24Z" fill="#DAA520"/>
-        </svg>
-      </div>`;
+    : `<div class="school-logo-fallback" aria-label="${escapeHtml(SCHOOL_INFO.arabicName)}">شباب الفهد</div>`;
 
   const recitationHtml = QURAN_RECITATION.map(
     (item) => `<li><span>${escapeHtml(item.name)}</span><span class="scope-text">${escapeHtml(item.scope)}</span></li>`
@@ -82,18 +85,46 @@ export async function generateStandaloneHtml(): Promise<string> {
     (item) => `<li><span>${escapeHtml(item.name)}</span><span class="scope-text">${escapeHtml(item.scope)}</span></li>`
   ).join('');
 
-  const unitsHtml = UNITS.map((unit) => {
-    const lessonsHtml = unit.lessons
-      .map(
-        (lesson) => `
-          <div class="lesson-block">
-            <h3 class="lesson-title">${escapeHtml(lesson.title)}</h3>
-            ${lesson.quizzes.map(renderQuizBlockHtml).join('')}
-          </div>`
-      )
+  const tajweedTopicsHtml = TAJWEED_TOPICS.map(
+    (item) => `<li><strong>${escapeHtml(item.title)}:</strong> <span>${escapeHtml(item.summary)}</span></li>`
+  ).join('');
+
+  const branchesHtml = BRANCHES.map((branch) => {
+    const unitsHtml = branch.units
+      .map((unit) => {
+        const lessonsHtml = unit.lessons
+          .map((lesson, lessonIdx) => {
+            const keyPointsHtml = lesson.keyPoints
+              .map((pt) => `<li>${escapeHtml(pt)}</li>`)
+              .join('');
+
+            return `
+              <details class="lesson-details" ${lessonIdx === 0 ? 'open' : ''}>
+                <summary class="lesson-summary">
+                  <span>${escapeHtml(lesson.lessonNumber)}: ${escapeHtml(lesson.title)}</span>
+                </summary>
+                <div class="lesson-content">
+                  <ul class="key-points">${keyPointsHtml}</ul>
+                  ${lesson.quizzes.map(renderQuizBlockHtml).join('')}
+                </div>
+              </details>`;
+          })
+          .join('');
+
+        return `
+          <div class="unit-card" id="${escapeHtml(unit.id)}">
+            <div class="unit-header">
+              <span class="unit-kicker">${escapeHtml(unit.numberLabel)}</span>
+              <h3>${escapeHtml(unit.title)}</h3>
+            </div>
+            <div class="unit-body">
+              ${lessonsHtml}
+            </div>
+          </div>`;
+      })
       .join('');
 
-    const essaysHtml = unit.exam.essays
+    const essaysHtml = branch.exam.essays
       .map(
         (essay) => `
           <div class="question-item">
@@ -104,27 +135,23 @@ export async function generateStandaloneHtml(): Promise<string> {
       .join('');
 
     return `
-      <section class="unit-card" id="${escapeHtml(unit.id)}">
-        <div class="unit-header">
-          <div>
-            <span class="unit-kicker">${escapeHtml(unit.numberLabel)} · ${escapeHtml(unit.termLabel)}</span>
-            <h2>${escapeHtml(unit.title)}</h2>
-          </div>
+      <section class="branch-section" id="${escapeHtml(branch.id)}">
+        <div class="branch-header">
+          <h2>فرع ${escapeHtml(branch.title)}</h2>
+          <p>${escapeHtml(branch.subtitle)}</p>
         </div>
-        <div class="unit-body">
-          ${lessonsHtml}
-          <div class="unit-exam-container">
-            <h3 class="exam-header">${escapeHtml(unit.exam.title)}</h3>
-            ${renderQuizBlockHtml(unit.exam.mcq)}
-            ${renderQuizBlockHtml(unit.exam.tf)}
-            <div class="quiz-container">
-              <div class="quiz-title">القسم الثالث: الأسئلة المقالية (5 أسئلة)</div>
-              ${essaysHtml}
-              <div class="quiz-actions">
-                <button type="button" class="btn-submit" onclick='saveEssays(${JSON.stringify(unit.exam.id + '-essay-status')})'>حفظ الإجابات المقالية</button>
-              </div>
-              <div id="${escapeHtml(unit.exam.id)}-essay-status" class="result-box" aria-live="polite"></div>
+        ${unitsHtml}
+        <div class="unit-exam-container">
+          <h3 class="exam-header">${escapeHtml(branch.exam.title)}</h3>
+          ${renderQuizBlockHtml(branch.exam.mcq)}
+          ${renderQuizBlockHtml(branch.exam.tf)}
+          <div class="quiz-container">
+            <div class="quiz-title">القسم الثالث: الأسئلة المقالية (5 أسئلة)</div>
+            ${essaysHtml}
+            <div class="quiz-actions">
+              <button type="button" class="btn-submit" onclick='saveEssays(${JSON.stringify(branch.exam.id + '-essay-status')})'>حفظ الإجابات المقالية</button>
             </div>
+            <div id="${escapeHtml(branch.exam.id)}-essay-status" class="result-box" aria-live="polite"></div>
           </div>
         </div>
       </section>`;
@@ -171,12 +198,12 @@ export async function generateStandaloneHtml(): Promise<string> {
     header {
       background: var(--primary-blue);
       color: var(--white);
-      padding: 16px 32px;
+      padding: 18px 28px;
       border-bottom: 3px solid var(--gold-bright);
     }
 
     .header-inner {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -192,8 +219,8 @@ export async function generateStandaloneHtml(): Promise<string> {
     }
 
     .school-logo, .school-logo-fallback {
-      width: 68px;
-      height: 68px;
+      width: 72px;
+      height: 72px;
       background: var(--white);
       padding: 4px;
       border-radius: 10px;
@@ -202,6 +229,8 @@ export async function generateStandaloneHtml(): Promise<string> {
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      color: var(--primary-blue);
+      font-weight: 800;
     }
 
     .school-info h1 {
@@ -227,17 +256,42 @@ export async function generateStandaloneHtml(): Promise<string> {
       font-size: 1.05rem;
     }
 
+    .quick-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 12px 24px;
+    }
+
+    .quick-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .quick-nav a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .quick-nav a:hover {
+      text-decoration: underline;
+    }
+
     .container {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 32px auto;
       padding: 0 20px;
     }
 
     .section-title {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       color: var(--primary-blue);
-      margin: 36px 0 18px;
+      margin: 32px 0 18px;
       padding-bottom: 10px;
       border-bottom: 2px solid var(--border-hairline);
     }
@@ -246,7 +300,7 @@ export async function generateStandaloneHtml(): Promise<string> {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
-      margin-bottom: 36px;
+      margin-bottom: 24px;
     }
 
     .quran-card {
@@ -254,13 +308,13 @@ export async function generateStandaloneHtml(): Promise<string> {
       border: 1px solid var(--border-hairline);
       border-top: 3px solid var(--gold-bright);
       border-radius: 12px;
-      padding: 24px;
+      padding: 22px;
     }
 
     .quran-card h3 {
       color: var(--primary-blue);
-      font-size: 1.15rem;
-      margin-bottom: 14px;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
     }
 
     .quran-list {
@@ -268,85 +322,137 @@ export async function generateStandaloneHtml(): Promise<string> {
     }
 
     .quran-list li {
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px dashed var(--border-hairline);
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 12px;
+      font-size: 0.94rem;
     }
 
     .quran-list li:last-child {
       border-bottom: none;
     }
 
+    .tajweed-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
     .scope-text {
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+    }
+
+    .branch-section {
+      margin-top: 44px;
+    }
+
+    .branch-header {
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--primary-blue);
+    }
+
+    .branch-header h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+    }
+
+    .branch-header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
     }
 
     .unit-card {
       background: var(--white);
       border: 1px solid var(--border-hairline);
       border-radius: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
       overflow: hidden;
     }
 
     .unit-header {
       background: var(--primary-blue);
       color: var(--white);
-      padding: 20px 28px;
+      padding: 16px 24px;
     }
 
     .unit-kicker {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--gold-bright);
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .unit-header h2 {
-      font-size: 1.25rem;
+    .unit-header h3 {
+      font-size: 1.2rem;
       font-weight: 700;
-      margin-top: 2px;
     }
 
     .unit-body {
-      padding: 24px 28px;
+      padding: 20px 24px;
+      display: grid;
+      gap: 16px;
     }
 
-    .lesson-block {
-      margin-bottom: 28px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border-hairline);
+    .lesson-details {
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      background: #F8FAFC;
+      overflow: hidden;
     }
 
-    .lesson-title {
-      color: var(--primary-blue);
-      font-size: 1.15rem;
+    .lesson-summary {
+      padding: 14px 18px;
       font-weight: 700;
+      color: var(--primary-blue);
+      cursor: pointer;
+      background: var(--white);
+      list-style: none;
+    }
+
+    .lesson-summary:hover {
+      background: #F1F5F9;
+    }
+
+    .lesson-content {
+      padding: 18px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .key-points {
       margin-bottom: 16px;
+      padding-right: 18px;
+      color: #334155;
+      font-size: 0.94rem;
+    }
+
+    .key-points li {
+      margin-bottom: 6px;
     }
 
     .quiz-container {
-      background: #F8FAFC;
+      background: var(--white);
       border: 1px solid var(--border-hairline);
       border-radius: 10px;
-      padding: 20px;
-      margin-top: 16px;
+      padding: 18px;
+      margin-top: 14px;
     }
 
     .quiz-title {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--primary-blue);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .question-item {
-      margin-bottom: 16px;
-      padding-bottom: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px dashed var(--border-hairline);
     }
 
@@ -357,25 +463,25 @@ export async function generateStandaloneHtml(): Promise<string> {
     .question-prompt {
       font-weight: 600;
       margin-bottom: 8px;
+      font-size: 0.95rem;
     }
 
     .options-group {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
+      gap: 8px;
     }
 
     .option-label {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--white);
+      background: #F8FAFC;
       border: 1px solid var(--border-hairline);
-      padding: 10px 14px;
+      padding: 9px 12px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.95rem;
-      transition: border-color 0.15s, background-color 0.15s;
+      font-size: 0.92rem;
     }
 
     .option-label:hover {
@@ -393,19 +499,19 @@ export async function generateStandaloneHtml(): Promise<string> {
 
     .exam-header {
       color: var(--primary-blue);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-align: center;
     }
 
     .essay-input {
       width: 100%;
-      min-height: 76px;
+      min-height: 70px;
       padding: 10px 12px;
       border: 1px solid #CBD5E1;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       background: var(--white);
       resize: vertical;
     }
@@ -414,42 +520,38 @@ export async function generateStandaloneHtml(): Promise<string> {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
     .btn-submit {
       background: var(--primary-blue);
       color: var(--white);
       border: none;
-      padding: 10px 22px;
-      font-size: 0.95rem;
+      padding: 9px 20px;
+      font-size: 0.92rem;
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
-    }
-
-    .btn-submit:hover {
-      background: #082E61;
     }
 
     .btn-reset {
       background: var(--white);
       color: var(--text-color);
       border: 1px solid #CBD5E1;
-      padding: 10px 18px;
-      font-size: 0.9rem;
+      padding: 9px 16px;
+      font-size: 0.88rem;
       font-weight: 600;
       border-radius: 8px;
       cursor: pointer;
     }
 
     .result-box {
-      margin-top: 14px;
-      padding: 12px 16px;
+      margin-top: 12px;
+      padding: 10px 14px;
       border-radius: 8px;
       display: none;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .result-box.success {
@@ -493,21 +595,36 @@ export async function generateStandaloneHtml(): Promise<string> {
     </div>
   </header>
 
-  <main class="container">
-    <h2 class="section-title">مقرر القرآن الكريم (تلاوة وحفظ)</h2>
-    <div class="quran-grid">
-      <div class="quran-card">
-        <h3>سور التلاوة (تلاوة مجودة)</h3>
-        <ul class="quran-list">${recitationHtml}</ul>
-      </div>
-      <div class="quran-card">
-        <h3>سور الحفظ</h3>
-        <ul class="quran-list">${memorizationHtml}</ul>
-      </div>
+  <nav class="quick-nav">
+    <div class="quick-nav-inner">
+      <a href="#quran">القرآن الكريم والتجويد</a>
+      <a href="#tawheed">فرع التوحيد</a>
+      <a href="#hadith">فرع الحديث والسيرة</a>
+      <a href="#fiqh">فرع الفقه والسلوك</a>
     </div>
+  </nav>
 
-    <h2 class="section-title">وحدات ودروس الفصل الدراسي الأول</h2>
-    ${unitsHtml}
+  <main class="container">
+    <section id="quran">
+      <h2 class="section-title">مقرر القرآن الكريم وتجويده (الفصل الدراسي الأول)</h2>
+      <div class="quran-grid">
+        <div class="quran-card">
+          <h3>سور التلاوة</h3>
+          <ul class="quran-list">${recitationHtml}</ul>
+        </div>
+        <div class="quran-card">
+          <h3>مقرر الحفظ</h3>
+          <ul class="quran-list">${memorizationHtml}</ul>
+        </div>
+        <div class="quran-card">
+          <h3>أحكام التجويد (المدود)</h3>
+          <ul class="tajweed-list">${tajweedTopicsHtml}</ul>
+        </div>
+      </div>
+      ${renderQuizBlockHtml(TAJWEED_QUIZ)}
+    </section>
+
+    ${branchesHtml}
   </main>
 
   <footer>
@@ -573,7 +690,7 @@ export async function downloadStandaloneHtmlFile(): Promise<void> {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'islamic-studies-grade6-shabab-alfahd.html';
+  link.download = 'islamic-studies-grade6-term1-saudi-shabab-alfahd.html';
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

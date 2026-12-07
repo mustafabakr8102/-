@@ -1,21 +1,37 @@
-import {BookOpen, CheckCircle2, Download, Printer, RotateCcw} from 'lucide-react';
+import {
+  BookOpen,
+  CheckCircle2,
+  ChevronDown,
+  Download,
+  Printer,
+  RotateCcw,
+} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
 import {QuizSection, QuizState} from './components/QuizSection';
 import {UnitExamSection} from './components/UnitExamSection';
 import {
+  BRANCHES,
   QURAN_MEMORIZATION,
   QURAN_RECITATION,
   SCHOOL_INFO,
-  UNITS,
+  TAJWEED_QUIZ,
+  TAJWEED_TOPICS,
 } from './data/curriculum';
 import {downloadStandaloneHtmlFile} from './utils/htmlExporter';
 
-const STORAGE_KEY_QUIZZES = 'shabab_alfahd_g6_islamic_quizzes_v1';
-const STORAGE_KEY_ESSAYS = 'shabab_alfahd_g6_islamic_essays_v1';
+const STORAGE_KEY_QUIZZES = 'shabab_alfahd_saudi_g6_t1_quizzes_v2';
+const STORAGE_KEY_ESSAYS = 'shabab_alfahd_saudi_g6_t1_essays_v2';
+
+type BranchFilter = 'tawheed' | 'hadith' | 'fiqh' | 'all';
 
 export default function App() {
   const [logoError, setLogoError] = useState(false);
-  const [activeFilter, setActiveFilter] = useState<'all' | 'unit-1' | 'unit-2' | 'unit-3'>('all');
+  const [activeBranch, setActiveBranch] = useState<BranchFilter>('tawheed');
+  const [openLessons, setOpenLessons] = useState<Record<string, boolean>>({
+    'tw-u1-l1': true,
+    'hd-u1-l1': true,
+    'fq-u1-l1': true,
+  });
   const [isExporting, setIsExporting] = useState(false);
   const [exportNotice, setExportNotice] = useState<string | null>(null);
 
@@ -41,7 +57,7 @@ export default function App() {
     try {
       localStorage.setItem(STORAGE_KEY_QUIZZES, JSON.stringify(quizStates));
     } catch {
-      // Ignore storage quota errors
+      // Ignore storage errors
     }
   }, [quizStates]);
 
@@ -49,16 +65,19 @@ export default function App() {
     try {
       localStorage.setItem(STORAGE_KEY_ESSAYS, JSON.stringify(essayAnswers));
     } catch {
-      // Ignore storage quota errors
+      // Ignore storage errors
     }
   }, [essayAnswers]);
 
   const allQuizzes = useMemo(() => {
-    return UNITS.flatMap((unit) => [
-      ...unit.lessons.flatMap((lesson) => lesson.quizzes),
-      unit.exam.mcq,
-      unit.exam.tf,
-    ]);
+    return [
+      TAJWEED_QUIZ,
+      ...BRANCHES.flatMap((branch) => [
+        ...branch.units.flatMap((unit) => unit.lessons.flatMap((lesson) => lesson.quizzes)),
+        branch.exam.mcq,
+        branch.exam.tf,
+      ]),
+    ];
   }, []);
 
   const progressSummary = useMemo(() => {
@@ -156,26 +175,69 @@ export default function App() {
     setExportNotice(null);
     try {
       await downloadStandaloneHtmlFile();
-      setExportNotice('تم تنزيل ملف HTML المستقل بنجاح.');
+      setExportNotice('تم تنزيل ملف HTML المستقل بالمنهج السعودي المعتمد بنجاح.');
     } finally {
       setIsExporting(false);
     }
   };
 
-  const handleNavigateToUnit = (unitId: 'unit-1' | 'unit-2' | 'unit-3') => {
-    if (activeFilter !== 'all' && activeFilter !== unitId) {
-      setActiveFilter('all');
-    }
+  const handleNavigateBranch = (branchId: 'tawheed' | 'hadith' | 'fiqh') => {
+    setActiveBranch(branchId);
     requestAnimationFrame(() => {
-      const el = document.getElementById(unitId);
+      const el = document.getElementById('branches');
       if (el) {
         el.scrollIntoView({behavior: 'smooth', block: 'start'});
       }
     });
   };
 
-  const visibleUnits =
-    activeFilter === 'all' ? UNITS : UNITS.filter((u) => u.id === activeFilter);
+  const toggleLesson = (lessonId: string) => {
+    setOpenLessons((prev) => ({
+      ...prev,
+      [lessonId]: !prev[lessonId],
+    }));
+  };
+
+  const visibleBranches =
+    activeBranch === 'all'
+      ? BRANCHES
+      : BRANCHES.filter((branch) => branch.id === activeBranch);
+
+  const visibleLessonIds = useMemo(
+    () =>
+      visibleBranches.flatMap((b) =>
+        b.units.flatMap((u) => u.lessons.map((l) => l.id))
+      ),
+    [visibleBranches]
+  );
+
+  const areAllVisibleExpanded =
+    visibleLessonIds.length > 0 && visibleLessonIds.every((id) => openLessons[id]);
+
+  const handleToggleAllVisibleLessons = () => {
+    const nextState = !areAllVisibleExpanded;
+    setOpenLessons((prev) => {
+      const updated = {...prev};
+      for (const id of visibleLessonIds) {
+        updated[id] = nextState;
+      }
+      return updated;
+    });
+  };
+
+  const totalLessonsCount = useMemo(
+    () =>
+      BRANCHES.reduce(
+        (sum, b) => sum + b.units.reduce((uSum, u) => uSum + u.lessons.length, 0),
+        0
+      ),
+    []
+  );
+
+  const totalUnitsCount = useMemo(
+    () => BRANCHES.reduce((sum, b) => sum + b.units.length, 0),
+    []
+  );
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-800">
@@ -197,28 +259,28 @@ export default function App() {
               href="#quran"
               className="hover:text-[#0A3C7D] hover:underline underline-offset-8 transition-colors whitespace-nowrap shrink-0"
             >
-              القرآن الكريم
+              القرآن والتجويد
             </a>
             <button
               type="button"
-              onClick={() => handleNavigateToUnit('unit-1')}
+              onClick={() => handleNavigateBranch('tawheed')}
               className="hover:text-[#0A3C7D] hover:underline underline-offset-8 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              الوحدة الأولى
+              التوحيد
             </button>
             <button
               type="button"
-              onClick={() => handleNavigateToUnit('unit-2')}
+              onClick={() => handleNavigateBranch('hadith')}
               className="hover:text-[#0A3C7D] hover:underline underline-offset-8 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              الوحدة الثانية
+              الحديث والسيرة
             </button>
             <button
               type="button"
-              onClick={() => handleNavigateToUnit('unit-3')}
+              onClick={() => handleNavigateBranch('fiqh')}
               className="hover:text-[#0A3C7D] hover:underline underline-offset-8 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              الوحدة الثالثة
+              الفقه والسلوك
             </button>
           </nav>
 
@@ -237,10 +299,7 @@ export default function App() {
       </header>
 
       {/* School Masthead & Curriculum Overview */}
-      <section
-        id="top"
-        className="border-b border-slate-200 bg-white"
-      >
+      <section id="top" className="border-b border-slate-200 bg-white">
         <div className="mx-auto max-w-[1200px] px-6 py-8 md:py-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-5">
@@ -254,23 +313,9 @@ export default function App() {
                     className="h-full w-full object-contain"
                   />
                 ) : (
-                  <svg
-                    viewBox="0 0 64 64"
-                    className="h-14 w-14"
-                    fill="none"
-                    aria-label={SCHOOL_INFO.arabicName}
-                  >
-                    <path
-                      d="M32 6L54 14V31C54 44.5 44.4 55.2 32 59C19.6 55.2 10 44.5 10 31V14L32 6Z"
-                      fill="#0A3C7D"
-                      stroke="#DAA520"
-                      strokeWidth="2.5"
-                    />
-                    <path
-                      d="M21 24C25 22 29 22.8 32 25.2C35 22.8 39 22 43 24V40C39 38.2 35 39 32 41.2C29 39 25 38.2 21 40V24Z"
-                      fill="#DAA520"
-                    />
-                  </svg>
+                  <span className="text-xs font-extrabold text-[#0A3C7D]">
+                    شباب الفهد
+                  </span>
                 )}
               </div>
 
@@ -284,14 +329,15 @@ export default function App() {
                 <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-600">
                   <span>إعداد وتصميم المعلمة: {SCHOOL_INFO.teacherName}</span>
                   <span aria-hidden="true">·</span>
-                  <span>الفصل الدراسي الأول</span>
+                  <span>{SCHOOL_INFO.term}</span>
                   <span aria-hidden="true">·</span>
-                  <span>3 وحدات دراسية و6 دروس</span>
+                  <span className="tabular-nums">
+                    3 فروع · {totalUnitsCount} وحدة · {totalLessonsCount} درساً
+                  </span>
                 </div>
               </div>
             </div>
 
-            {/* Quiet Quantitative Summary */}
             <div className="grid grid-cols-2 gap-4 border-t border-slate-200 pt-4 md:border-t-0 md:border-r md:pr-6 md:pt-0">
               <div>
                 <p className="text-xs font-semibold text-slate-500">التدريبات المنجزة</p>
@@ -302,7 +348,8 @@ export default function App() {
               <div>
                 <p className="text-xs font-semibold text-slate-500">الدرجة المحققة</p>
                 <p className="mt-1 text-xl font-extrabold text-[#B8860B] tabular-nums">
-                  {progressSummary.earnedScore} / {progressSummary.checkedQuestions || progressSummary.totalQuestions}
+                  {progressSummary.earnedScore} /{' '}
+                  {progressSummary.checkedQuestions || progressSummary.totalQuestions}
                 </p>
               </div>
             </div>
@@ -322,24 +369,22 @@ export default function App() {
       </section>
 
       <main className="mx-auto max-w-[1200px] px-6 py-8 md:py-10">
-        {/* Quran Curriculum Section */}
+        {/* Quran & Tajweed Section */}
         <section id="quran" className="scroll-mt-24">
-          <div className="mb-5 flex items-center justify-between border-b border-slate-200 pb-3">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
             <h2 className="text-xl font-extrabold text-[#0A3C7D] md:text-2xl">
-              مقرر القرآن الكريم (تلاوة وحفظ)
+              مقرر القرآن الكريم وتجويده (الفصل الدراسي الأول)
             </h2>
             <span className="text-xs font-semibold text-slate-500">
-              خطة التلاوة والحفظ المعتمدة
+              خطة التلاوة والحفظ والتجويد المعتمدة
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <div className="rounded-xl border border-slate-200 border-t-2 border-t-[#DAA520] bg-white p-6">
               <div className="mb-4 flex items-center gap-2.5">
                 <BookOpen className="h-5 w-5 text-[#0A3C7D]" aria-hidden="true" />
-                <h3 className="text-lg font-bold text-[#0A3C7D]">
-                  سور التلاوة (تلاوة مجودة)
-                </h3>
+                <h3 className="text-lg font-bold text-[#0A3C7D]">سور التلاوة</h3>
               </div>
               <ul className="divide-y divide-slate-100">
                 {QURAN_RECITATION.map((item) => (
@@ -347,7 +392,7 @@ export default function App() {
                     key={item.name}
                     className="flex items-center justify-between gap-4 py-3 text-sm"
                   >
-                    <span className="font-bold text-slate-800 font-classical text-base">
+                    <span className="font-classical text-base font-bold text-slate-800">
                       {item.name}
                     </span>
                     <span className="text-slate-600 tabular-nums">{item.scope}</span>
@@ -359,7 +404,7 @@ export default function App() {
             <div className="rounded-xl border border-slate-200 border-t-2 border-t-[#DAA520] bg-white p-6">
               <div className="mb-4 flex items-center gap-2.5">
                 <BookOpen className="h-5 w-5 text-[#B8860B]" aria-hidden="true" />
-                <h3 className="text-lg font-bold text-[#0A3C7D]">سور الحفظ</h3>
+                <h3 className="text-lg font-bold text-[#0A3C7D]">مقرر الحفظ</h3>
               </div>
               <ul className="divide-y divide-slate-100">
                 {QURAN_MEMORIZATION.map((item) => (
@@ -367,64 +412,101 @@ export default function App() {
                     key={item.name}
                     className="flex items-center justify-between gap-4 py-3 text-sm"
                   >
-                    <span className="font-bold text-slate-800 font-classical text-base">
+                    <span className="font-classical text-base font-bold text-slate-800">
                       {item.name}
                     </span>
                     <span className="text-slate-600 tabular-nums">{item.scope}</span>
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
+                ملاحظة: سورة الملك تُدرّس في مقرر الحفظ للفصل الدراسي الثاني.
+              </p>
             </div>
+
+            <div className="rounded-xl border border-slate-200 border-t-2 border-t-[#DAA520] bg-white p-6">
+              <div className="mb-4 flex items-center gap-2.5">
+                <BookOpen className="h-5 w-5 text-[#0A3C7D]" aria-hidden="true" />
+                <h3 className="text-lg font-bold text-[#0A3C7D]">أحكام التجويد (المدود)</h3>
+              </div>
+              <ul className="divide-y divide-slate-100">
+                {TAJWEED_TOPICS.map((topic) => (
+                  <li key={topic.title} className="py-2.5 text-xs leading-relaxed">
+                    <p className="font-bold text-slate-800">{topic.title}</p>
+                    <p className="mt-0.5 text-slate-600">{topic.summary}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-6">
+            <QuizSection
+              quiz={TAJWEED_QUIZ}
+              state={quizStates[TAJWEED_QUIZ.id] ?? {answers: {}, checked: false}}
+              onSelectAnswer={handleSelectAnswer}
+              onCheck={handleCheckQuiz}
+              onReset={handleResetQuiz}
+            />
           </div>
         </section>
 
-        {/* Workspace Toolbar: Unit Filter & Utilities */}
-        <section className="mt-12">
+        {/* Islamic Studies Branches Explorer */}
+        <section id="branches" className="mt-12 scroll-mt-24">
           <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
             <div>
               <h2 className="text-xl font-extrabold text-[#0A3C7D] md:text-2xl">
-                وحدات ودروس الفصل الدراسي الأول
+                فروع مادة الدراسات الإسلامية — الفصل الدراسي الأول
               </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                التوحيد (4 وحدات) · الحديث والسيرة (4 وحدات) · الفقه والسلوك (5 وحدات)
+              </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <div
                 role="tablist"
-                aria-label="تصفية الوحدات الدراسية"
+                aria-label="فروع المادة"
                 className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-200/75 p-1"
               >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={activeFilter === 'all'}
-                  onClick={() => setActiveFilter('all')}
-                  className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    activeFilter === 'all'
-                      ? 'bg-white text-[#0A3C7D] shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  جميع الوحدات
-                </button>
-                {UNITS.map((unit) => (
+                {BRANCHES.map((branch) => (
                   <button
-                    key={unit.id}
+                    key={branch.id}
                     type="button"
                     role="tab"
-                    aria-selected={activeFilter === unit.id}
-                    onClick={() =>
-                      setActiveFilter(unit.id as 'unit-1' | 'unit-2' | 'unit-3')
-                    }
-                    className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      activeFilter === unit.id
+                    aria-selected={activeBranch === branch.id}
+                    onClick={() => setActiveBranch(branch.id)}
+                    className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      activeBranch === branch.id
                         ? 'bg-white text-[#0A3C7D] shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    {unit.numberLabel}
+                    {branch.title}
                   </button>
                 ))}
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={activeBranch === 'all'}
+                  onClick={() => setActiveBranch('all')}
+                  className={`min-h-[36px] rounded-md px-3.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    activeBranch === 'all'
+                      ? 'bg-white text-[#0A3C7D] shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  عرض جميع الفروع
+                </button>
               </div>
+
+              <button
+                type="button"
+                onClick={handleToggleAllVisibleLessons}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>{areAllVisibleExpanded ? 'طي الدروس' : 'توسيع كل الدروس'}</span>
+              </button>
 
               <button
                 type="button"
@@ -450,68 +532,120 @@ export default function App() {
             </div>
           </div>
 
-          {/* Units List */}
-          <div className="space-y-10">
-            {visibleUnits.map((unit) => (
-              <article
-                key={unit.id}
-                id={unit.id}
-                className="scroll-mt-24 overflow-hidden rounded-xl border border-slate-200 bg-white"
-              >
-                <div className="bg-[#0A3C7D] px-6 py-5 text-white md:px-8">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#DAA520]">
-                      {unit.numberLabel} · {unit.termLabel}
-                    </span>
-                    <span className="text-xs text-slate-200 tabular-nums">
-                      {unit.lessons.length} دروس · اختبار شامل
+          <div className="space-y-12">
+            {visibleBranches.map((branch) => (
+              <section key={branch.id} id={branch.id} className="space-y-6">
+                <div className="border-b border-slate-200 pb-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 className="text-2xl font-extrabold text-[#0A3C7D]">
+                      فرع {branch.title}
+                    </h3>
+                    <span className="text-xs font-semibold text-slate-500 tabular-nums">
+                      {branch.units.length} وحدات ·{' '}
+                      {branch.units.reduce((acc, u) => acc + u.lessons.length, 0)} درساً
                     </span>
                   </div>
-                  <h3 className="mt-1 text-lg font-extrabold md:text-xl text-balance">
-                    {unit.title}
-                  </h3>
+                  <p className="mt-1 text-sm text-slate-600">{branch.subtitle}</p>
                 </div>
 
-                <div className="p-6 md:p-8">
-                  <div className="space-y-10">
-                    {unit.lessons.map((lesson) => (
-                      <section
-                        key={lesson.id}
-                        className="border-b border-slate-200 pb-8 last:border-b-0 last:pb-0"
-                      >
-                        <h4 className="mb-5 text-lg font-bold text-[#0A3C7D]">
-                          {lesson.title}
-                        </h4>
-                        <div className="space-y-6">
-                          {lesson.quizzes.map((quiz) => (
-                            <QuizSection
-                              key={quiz.id}
-                              quiz={quiz}
-                              state={
-                                quizStates[quiz.id] ?? {answers: {}, checked: false}
-                              }
-                              onSelectAnswer={handleSelectAnswer}
-                              onCheck={handleCheckQuiz}
-                              onReset={handleResetQuiz}
-                            />
-                          ))}
+                <div className="space-y-6">
+                  {branch.units.map((unit) => (
+                    <article
+                      key={unit.id}
+                      id={unit.id}
+                      className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                    >
+                      <div className="bg-[#0A3C7D] px-6 py-4 text-white">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-xs font-bold text-[#DAA520]">
+                            {unit.numberLabel}
+                          </span>
+                          <span className="text-xs text-slate-200 tabular-nums">
+                            {unit.lessons.length}{' '}
+                            {unit.lessons.length === 1 ? 'درس' : unit.lessons.length === 2 ? 'درسان' : 'دروس'}
+                          </span>
                         </div>
-                      </section>
-                    ))}
-                  </div>
+                        <h4 className="mt-0.5 text-lg font-extrabold">{unit.title}</h4>
+                      </div>
 
-                  <UnitExamSection
-                    exam={unit.exam}
-                    quizStates={quizStates}
-                    essayAnswers={essayAnswers}
-                    onSelectAnswer={handleSelectAnswer}
-                    onCheckQuiz={handleCheckQuiz}
-                    onResetQuiz={handleResetQuiz}
-                    onUpdateEssay={handleUpdateEssay}
-                    onSaveEssays={handleSaveEssays}
-                  />
+                      <div className="divide-y divide-slate-200">
+                        {unit.lessons.map((lesson) => {
+                          const isOpen = Boolean(openLessons[lesson.id]);
+                          return (
+                            <div key={lesson.id}>
+                              <button
+                                type="button"
+                                aria-expanded={isOpen}
+                                onClick={() => toggleLesson(lesson.id)}
+                                className="flex w-full items-center justify-between gap-4 px-6 py-4 text-right transition-colors hover:bg-slate-50 cursor-pointer"
+                              >
+                                <div>
+                                  <span className="text-xs font-semibold text-[#B8860B]">
+                                    {lesson.lessonNumber}
+                                  </span>
+                                  <p className="text-base font-bold text-[#0A3C7D]">
+                                    {lesson.title}
+                                  </p>
+                                </div>
+                                <ChevronDown
+                                  className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-150 ${
+                                    isOpen ? 'rotate-180 text-[#0A3C7D]' : ''
+                                  }`}
+                                  aria-hidden="true"
+                                />
+                              </button>
+
+                              {isOpen && (
+                                <div className="border-t border-slate-100 bg-slate-50/40 px-6 py-6 space-y-6">
+                                  <div className="rounded-lg border border-slate-200 bg-white p-4">
+                                    <p className="mb-2 text-xs font-bold text-[#0A3C7D]">
+                                      ملخص نقاط الدرس الأساسية
+                                    </p>
+                                    <ul className="list-disc space-y-1.5 pr-5 text-sm text-slate-700 leading-relaxed">
+                                      {lesson.keyPoints.map((pt) => (
+                                        <li key={pt}>{pt}</li>
+                                      ))}
+                                    </ul>
+                                  </div>
+
+                                  <div className="space-y-5">
+                                    {lesson.quizzes.map((quiz) => (
+                                      <QuizSection
+                                        key={quiz.id}
+                                        quiz={quiz}
+                                        state={
+                                          quizStates[quiz.id] ?? {
+                                            answers: {},
+                                            checked: false,
+                                          }
+                                        }
+                                        onSelectAnswer={handleSelectAnswer}
+                                        onCheck={handleCheckQuiz}
+                                        onReset={handleResetQuiz}
+                                      />
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </article>
+                  ))}
                 </div>
-              </article>
+
+                <UnitExamSection
+                  exam={branch.exam}
+                  quizStates={quizStates}
+                  essayAnswers={essayAnswers}
+                  onSelectAnswer={handleSelectAnswer}
+                  onCheckQuiz={handleCheckQuiz}
+                  onResetQuiz={handleResetQuiz}
+                  onUpdateEssay={handleUpdateEssay}
+                  onSaveEssays={handleSaveEssays}
+                />
+              </section>
             ))}
           </div>
         </section>

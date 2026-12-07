@@ -1,10 +1,10 @@
 import {CheckCircle2, Save} from 'lucide-react';
 import {useState} from 'react';
-import {UnitExamData} from '../data/curriculum';
+import {BranchExamData} from '../data/types';
 import {QuizSection, QuizState} from './QuizSection';
 
 interface UnitExamSectionProps {
-  exam: UnitExamData;
+  exam: BranchExamData;
   quizStates: Record<string, QuizState>;
   essayAnswers: Record<string, string>;
   onSelectAnswer: (quizId: string, questionId: string, value: string) => void;
@@ -41,9 +41,9 @@ export function UnitExamSection({
   };
 
   return (
-    <div className="mt-10 rounded-xl border border-amber-200 bg-amber-50/35 p-6 md:p-8">
+    <div className="mt-8 rounded-xl border border-amber-200 bg-amber-50/35 p-6 md:p-8">
       <div className="mb-6 border-b border-amber-200/80 pb-4">
-        <p className="text-xs font-bold text-[#B8860B]">التقويم الختامي للوحدة</p>
+        <p className="text-xs font-bold text-[#B8860B]">التقويم الختامي الشامل</p>
         <h3 className="mt-1 text-xl font-extrabold text-[#0A3C7D] text-balance">
           {exam.title}
         </h3>
